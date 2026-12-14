@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Flash Clipper</title>
+  <link rel="stylesheet" href="sidepanel.css">
+</head>
+<body>
+  <header class="header">
+    <div class="brand">
+      <svg class="brand-mark" viewBox="0 0 20 20" aria-hidden="true">
+        <rect width="20" height="20" rx="5" fill="currentColor"/>
+        <path d="M6 8.5V6h2.5M11.5 6H14v2.5M14 11.5V14h-2.5M8.5 14H6v-2.5" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      <span>Flash Clipper</span>
+    </div>
+    <span class="pill" title="Currently targeted assistant">
+      <span class="dot" id="statusDot"></span>
+      <span id="statusText">Claude</span>
+    </span>
+  </header>
+
+  <main>
+    <section class="section">
+      <div class="section-head">
+        <h2>Assistant</h2>
+        <button id="openProvider" class="btn-link" type="button">Open Claude</button>
+      </div>
+      <div class="segmented" id="providers" role="group" aria-label="AI assistant"></div>
+    </section>
+
+    <section class="section">
+      <div class="section-head">
+        <h2>Screenshot</h2>
+        <span class="shortcut">
+          <kbd id="shortcutKbd">Alt+Shift+S</kbd>
+          <button id="changeShortcut" class="btn-link subtle" type="button">Edit</button>
+        </span>
+      </div>
+
+      <div id="emptyState" class="empty">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M4 8V5.5A1.5 1.5 0 0 1 5.5 4H8M16 4h2.5A1.5 1.5 0 0 1 20 5.5V8M20 16v2.5a1.5 1.5 0 0 1-1.5 1.5H16M8 20H5.5A1.5 1.5 0 0 1 4 18.5V16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+        </svg>
+        <p class="empty-title">No screenshot yet</p>
+        <p class="empty-sub">Press the shortcut on any page, or capture the current tab below.</p>
+      </div>
+
+      <div id="stage" class="stage" hidden>
+        <img id="preview" alt="Captured screenshot preview" draggable="false">
+      </div>
+      <div id="captureMeta" class="meta"></div>
+
+      <div id="cropBar" class="crop-bar" hidden>
+        <span>Drag to select an area</span>
+        <div class="btn-row">
+          <button id="cropCancel" class="btn btn-sm" type="button">Cancel</button>
+          <button id="cropApply" class="btn btn-sm btn-primary" type="button">Apply</button>
+        </div>
+      </div>
+
+      <div class="btn-row toolbar">
+        <button id="captureBtn" class="btn" type="button">Capture tab</button>
+        <button id="cropBtn" class="btn" type="button" disabled>Crop</button>
+        <button id="clearBtn" class="btn" type="button" disabled>Clear</button>
+      </div>
+    </section>
+
+    <section class="section">
+      <label for="targetInput" class="label">What are you looking for?</label>
+      <input id="targetInput" class="input" type="text" placeholder="e.g. API key settings" autocomplete="off">
+
+      <div class="prompt-preview" id="promptPreview"></div>
+
+      <details class="template">
+        <summary>Edit prompt template</summary>
+        <textarea id="templateInput" class="input" rows="4" spellcheck="false"></textarea>
+        <div class="template-foot">
+          <span><code>[TARGET]</code> is replaced with your text.</span>
+          <button id="resetTemplate" class="btn-link subtle" type="button">Reset</button>
+        </div>
+      </details>
+
+      <label class="check">
+        <input type="checkbox" id="prefillToggle">
+        <span id="prefillLabel"></span>
+      </label>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p id="status" class="status" role="status" aria-live="polite"></p>
+    <button id="sendBtn" class="btn btn-primary btn-block" type="button">Send to Claude</button>
+    <div class="btn-row">
+      <button id="copyPromptBtn" class="btn grow" type="button">Copy prompt</button>
+      <button id="copyImageBtn" class="btn grow" type="button" disabled>Copy image</button>
+    </div>
+  </footer>
+
+  <script type="module" src="sidepanel.js"></script>
+</body>
+</html>

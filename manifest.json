@@ -1,0 +1,38 @@
+{
+  "manifest_version": 3,
+  "name": "Flash Clipper",
+  "version": "0.1.0",
+  "description": "Capture the current tab into memory and hand it to ChatGPT, Gemini, or Claude with a reusable navigation prompt.",
+  "minimum_chrome_version": "116",
+  "permissions": ["sidePanel", "storage", "activeTab"],
+  "host_permissions": ["<all_urls>"],
+  "background": {
+    "service_worker": "background.js",
+    "type": "module"
+  },
+  "side_panel": {
+    "default_path": "sidepanel.html"
+  },
+  "action": {
+    "default_title": "Open Flash Clipper",
+    "default_icon": {
+      "16": "icons/16.png",
+      "48": "icons/48.png",
+      "128": "icons/128.png"
+    }
+  },
+  "icons": {
+    "16": "icons/16.png",
+    "48": "icons/48.png",
+    "128": "icons/128.png"
+  },
+  "commands": {
+    "capture-tab": {
+      "suggested_key": {
+        "default": "Alt+Shift+S",
+        "mac": "Alt+Shift+S"
+      },
+      "description": "Capture the visible tab into Flash Clipper"
+    }
+  }
+}
